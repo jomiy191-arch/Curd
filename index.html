@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Todo App</title>
+<link rel="stylesheet" href="./css/mian.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="login-container" id="loginContainer">
+    <h2>Login</h2>
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button id="loginBtn">Kirish</button>
+    <p id="loginMsg"></p>
+</div>
+
+<div class="container" id="todoContainer" style="display:none;">
+
+    <div class="top-bar">
+        <h2>Pro Todo App</h2>
+        <button id="themeBtn">
+            <i id="themeIcon" class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="form-row">
+        <input id="input" type="text" placeholder="Yangi vazifa..." />
+        <select id="priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select>
+        <button id="btn">Qo'shish</button>
+    </div>
+
+    <div class="filter-row">
+        <input id="search" type="text" placeholder="Qidirish...">
+        <select id="filter">
+            <option value="all">Hammasi</option>
+            <option value="done">Bajarilmagan</option>
+            <option value="undone">Bajarilgan</option>
+        </select>
+    </div>
+
+    <p class="count">Jami: <span id="total">0</span> | Bajarilgan: <span id="doneCount">0</span></p>
+
+    <ul id="todoList"></ul>
+
+</div>
+
+<script src="./js/main.js"></script>
+<script>
+const loginBtn = document.getElementById("loginBtn");
+const loginEmail = document.getElementById("loginEmail");
+const loginPassword = document.getElementById("loginPassword");
+const loginMsg = document.getElementById("loginMsg");
+
+const loginContainer = document.getElementById("loginContainer");
+const todoContainer = document.getElementById("todoContainer");
+
+loginBtn.addEventListener("click", () => {
+    const email = loginEmail.value.trim();
+    const password = loginPassword.value.trim();
+
+    if(email === "@jomiy191gmail.com" && password === "1234"){
+        loginMsg.textContent = "Muvoffaqiyatli kirdingiz, 1 soniya kuting...";
+        loginMsg.style.color = "green";
+
+        setTimeout(() => {
+            loginContainer.style.display = "none";
+            todoContainer.style.display = "block";
+        }, 1000);
+
+    } else {
+        loginMsg.textContent = "Email yoki parol xato!";
+        loginMsg.style.color = "red";
+    }
+});
+</script>
+</body>
+
+</html>
